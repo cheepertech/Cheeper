@@ -1,6 +1,11 @@
 const CFG={name:"Cheeper",logoA:"CHEEP",logoB:"ER",ebay:"YOUR_EPN_CAMPAIGN_ID",amazon:"YOUR_AMAZON_TAG-21",email:"YOUR_EMAIL_HERE"};
 /* To change the name later: edit name, logoA (white part) and logoB (green part) above. */
-/* Optional real prices and links, by model name: OFFERS["iPhone 15 Pro"]={price:449,ebay:"your eBay link",amazon:"your Amazon link"}; */
+/* The stores we search. To add one, add a line: id, the name shown on its button, and a link recipe. For a network such as Awin or Impact, the link is the network's tracking address followed by the store's search address. */
+const STORES=[
+{id:"ebay",name:"eBay",link:v=>`https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent("refurbished "+v)}&mkcid=1&mkrid=710-53481-19255-0&siteid=3&campid=${CFG.ebay}&toolid=10001&mkevt=1`},
+{id:"amazon",name:"Amazon",link:v=>`https://www.amazon.co.uk/s?k=${encodeURIComponent("renewed "+v)}&tag=${CFG.amazon}`}
+];
+/* Optional real prices and links, by model name, one entry per store id: OFFERS["iPhone 15 Pro"]={ebay:{price:449,url:"your eBay link"},amazon:{price:479,url:"your Amazon link"}}; */
 const OFFERS={};
 /* Hand-written advice for popular comparisons. The key is the model names in A to Z order, joined with | */
 const VERDICTS={
